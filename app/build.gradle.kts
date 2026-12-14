@@ -130,7 +130,7 @@ dependencies {
 
     // Coil for image loading (game covers)
     implementation("io.coil-kt:coil-compose:2.5.0")
-    implementation("io.coil-kt:coil-network-okhttp:2.5.0")
+    implementation("io.coil-kt:coil-okhttp:2.5.0")
 
     // Logging
     implementation("com.jakewharton.timber:timber:5.0.1")
