@@ -27,14 +27,14 @@ jobs:
         run: |
           if [ -f "./gradlew" ]; then
             chmod +x gradlew
-            ./gradlew assembleDebug
+            ./gradlew assembleDebug --refresh-dependencies
           else
             GRADLEW_PATH=$(find . -maxdepth 3 -name "gradlew" -type f | head -n 1)
             if [ -n "$GRADLEW_PATH" ]; then
               chmod +x "$GRADLEW_PATH"
-              "$GRADLEW_PATH" assembleDebug
+              "$GRADLEW_PATH" assembleDebug --refresh-dependencies
             else
-              gradle assembleDebug
+              gradle assembleDebug --refresh-dependencies
             fi
           fi
 
