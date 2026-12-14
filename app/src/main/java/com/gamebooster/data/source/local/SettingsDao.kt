@@ -1,8 +1,10 @@
 package com.gamebooster.data.source.local
 
 import androidx.room.Dao
+import androidx.room.Entity
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
+import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Update
 import com.gamebooster.data.model.QuickApp
@@ -46,16 +48,16 @@ interface SettingsDao {
     @Query("SELECT value FROM settings WHERE key = :key")
     suspend fun getBoolean(key: String): Boolean?
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Query("INSERT OR REPLACE INTO settings (key, value) VALUES (:key, :value)")
     suspend fun putString(key: String, value: String)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Query("INSERT OR REPLACE INTO settings (key, value) VALUES (:key, :value)")
     suspend fun putLong(key: String, value: Long)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Query("INSERT OR REPLACE INTO settings (key, value) VALUES (:key, :value)")
     suspend fun putInt(key: String, value: Int)
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Query("INSERT OR REPLACE INTO settings (key, value) VALUES (:key, :value)")
     suspend fun putBoolean(key: String, value: Boolean)
 
     @Query("DELETE FROM settings WHERE key = :key")
