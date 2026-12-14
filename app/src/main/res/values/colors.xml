@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cyberpunk Color Palette -->
+    <color name="background">#0A0A0F</color>
+    <color name="surface">#12121A</color>
+    <color name="surface_variant">#1A1A2E</color>
+    <color name="card_background">#161622</color>
+
+    <color name="primary_neon">#00F0FF</color>
+    <color name="primary_neon_dim">#4400F0FF</color>
+    <color name="secondary_neon">#8A2BE2</color>
+    <color name="secondary_neon_dim">#448A2BE2</color>
+
+    <color name="accent_green">#00FF88</color>
+    <color name="accent_green_dim">#4400FF88</color>
+    <color name="accent_red">#FF2D55</color>
+    <color name="accent_red_dim">#44FF2D55</color>
+    <color name="accent_orange">#FFB800</color>
+    <color name="accent_orange_dim">#44FFB800</color>
+
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#FFB0B0C8</color>
+    <color name="text_muted">#FF6A6A8A</color>
+    <color name="text_on_neon">#FF0A0A0F</color>
+
+    <color name="glass_background">#22FFFFFF</color>
+    <color name="glass_border">#3300F0FF</color>
+    <color name="glass_highlight">#1AFFFFFF</color>
+
+    <color name="gauge_track">#FF1A1A2E</color>
+    <color name="gauge_low">#00FF88</color>
+    <color name="gauge_medium">#FFB800</color>
+    <color name="gauge_high">#FF2D55</color>
+    <color name="gauge_critical">#FF0033</color>
+
+    <color name="overlay_background">#CC0A0A0F</color>
+    <color name="overlay_panel">#DD12121A</color>
+    <color name="overlay_border">#8800F0FF</color>
+</resources>

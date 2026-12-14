@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">1.1.1.1</domain>
+        <domain includeSubdomains="true">1.0.0.1</domain>
+        <domain includeSubdomains="true">8.8.8.8</domain>
+        <domain includeSubdomains="true">8.8.4.4</domain>
+        <domain includeSubdomains="true">9.9.9.9</domain>
+        <domain includeSubdomains="true">149.112.112.112</domain>
+        <domain includeSubdomains="true">208.67.222.222</domain>
+        <domain includeSubdomains="true">208.67.220.220</domain>
+    </domain-config>
+
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>

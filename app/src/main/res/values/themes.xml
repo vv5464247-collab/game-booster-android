@@ -1,0 +1,49 @@
+<resources>
+    <!-- Base application theme -->
+    <style name="Theme.GameBooster" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/primary_neon</item>
+        <item name="colorPrimaryContainer">@color/primary_neon_dim</item>
+        <item name="colorSecondary">@color/secondary_neon</item>
+        <item name="colorSecondaryContainer">@color/secondary_neon_dim</item>
+        <item name="colorTertiary">@color/accent_green</item>
+        <item name="colorTertiaryContainer">@color/accent_green_dim</item>
+        <item name="colorError">@color/accent_red</item>
+        <item name="colorErrorContainer">@color/accent_red_dim</item>
+        <item name="colorBackground">@color/background</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnPrimary">@color/text_on_neon</item>
+        <item name="colorOnSecondary">@color/text_on_neon</item>
+        <item name="colorOnTertiary">@color/text_on_neon</item>
+        <item name="colorOnError">@color/text_on_neon</item>
+        <item name="colorOnBackground">@color/text_primary</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/primary_neon</item>
+        <item name="colorOutlineVariant">@color/glass_border</item>
+
+        <!-- System bars -->
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+
+        <!-- Window -->
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:windowIsTranslucent">false</item>
+    </style>
+
+    <!-- Splash theme -->
+    <style name="Theme.GameBooster.Splash" parent="Theme.GameBooster">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <!-- Overlay theme -->
+    <style name="Theme.GameBooster.Overlay" parent="Theme.GameBooster">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+</resources>

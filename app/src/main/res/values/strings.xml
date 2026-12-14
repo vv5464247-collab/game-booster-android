@@ -1,0 +1,58 @@
+<resources>
+    <string name="app_name">Nexus Game Booster</string>
+    <string name="boost_and_launch">BOOST &amp; LAUNCH</string>
+    <string name="optimizing">OPTIMIZING SYSTEM...</string>
+    <string name="boosted">BOOSTED! %s FREED</string>
+    <string name="game_library">GAME LIBRARY</string>
+    <string name="add_game">ADD GAME</string>
+    <string name="settings">SETTINGS</string>
+    <string name="overlay">OVERLAY</string>
+    <string name="quick_apps">QUICK APPS</string>
+    <string name="gaming_optimizations">GAMING OPTIMIZATIONS</string>
+    <string name="network_firewall">NETWORK FIREWALL</string>
+    <string name="dnd">DO NOT DISTURB</string>
+    <string name="brightness_lock">AUTO-BRIGHTNESS LOCK</string>
+    <string name="mistouch_prevention">MISTOUCH PREVENTION</string>
+    <string name="auto_boost">AUTO BOOST ON LAUNCH</string>
+    <string name="vpn_firewall">BACKGROUND DATA BLOCKER (VPN)</string>
+    <string name="gaming_dns">GAMING DNS</string>
+    <string name="about">ABOUT</string>
+    <string name="version">Version</string>
+    <string name="permissions_required">PERMISSIONS REQUIRED</string>
+    <string name="grant_permission">GRANT PERMISSION</string>
+    <string name="continue_text">CONTINUE</string>
+    <string name="back">BACK</string>
+    <string name="finish">FINISH</string>
+    <string name="next">NEXT</string>
+    <string name="launch_booster">LAUNCH NEXUS BOOSTER</string>
+
+    <!-- Permission descriptions -->
+    <string name="overlay_desc">Required for the floating in-game HUD overlay to show real-time stats and quick controls while gaming.</string>
+    <string name="usage_stats_desc">Allows the app to detect when a game is launched and automatically activate boost mode and overlay.</string>
+    <string name="write_settings_desc">Needed for auto-brightness lock and other system-level optimizations during gameplay.</string>
+    <string name="notification_policy_desc">Enables automatic DND mode when gaming to prevent notifications from interrupting your session.</string>
+    <string name="vpn_desc">Creates a local VPN to block background data for non-gaming apps, preventing ping spikes. Includes gaming DNS switcher.</string>
+
+    <!-- Overlay strings -->
+    <string name="nexus_hud">NEXUS HUD</string>
+    <string name="live">LIVE</string>
+    <string name="fps">FPS</string>
+    <string name="ping">PING</string>
+    <string name="bat">BAT</string>
+    <string name="temp">TEMP</string>
+    <string name="quick_boost">QUICK BOOST</string>
+    <string name="boosting">BOOSTING...</string>
+    <string name="dnd_short">DND</string>
+    <string name="bright_short">BRIGHT</string>
+    <string name="touch_short">TOUCH</string>
+    <string name="vpn_short">VPN</string>
+    <string name="screenshot">SCREENSHOT</string>
+    <string name="record">RECORD</string>
+
+    <!-- Settings strings -->
+    <string name="slot">Slot %d</string>
+    <string name="add_app">Add App</string>
+    <string name="tap_to_change">Tap to change</string>
+    <string name="tap_to_add">Tap to add app</string>
+    <string name="enabled_count">%d/5</string>
+</resources>
