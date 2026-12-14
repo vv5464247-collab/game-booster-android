@@ -4,11 +4,9 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import androidx.room.TypeConverters
 import com.gamebooster.data.model.GameInfo
 import com.gamebooster.data.model.QuickApp
 import com.gamebooster.data.model.SystemStatsHistory
-import com.gamebooster.data.model.SystemStatsHistory.TypeConverters as StatsTypeConverters
 
 @Database(
     entities = [
@@ -20,7 +18,6 @@ import com.gamebooster.data.model.SystemStatsHistory.TypeConverters as StatsType
     version = 1,
     exportSchema = true
 )
-@TypeConverters(StatsTypeConverters::class)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun gameDao(): GameDao
     abstract fun quickAppDao(): QuickAppDao
