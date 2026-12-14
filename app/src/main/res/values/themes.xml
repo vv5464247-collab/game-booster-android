@@ -9,7 +9,7 @@
         <item name="colorTertiaryContainer">@color/accent_green_dim</item>
         <item name="colorError">@color/accent_red</item>
         <item name="colorErrorContainer">@color/accent_red_dim</item>
-        <item name="colorBackground">@color/background</item>
+        <item name="android:colorBackground">@color/background</item>
         <item name="colorSurface">@color/surface</item>
         <item name="colorSurfaceVariant">@color/surface_variant</item>
         <item name="colorOnPrimary">@color/text_on_neon</item>
