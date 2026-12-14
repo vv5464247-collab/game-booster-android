@@ -203,7 +203,7 @@ fun TempGauge(
     CircularGauge(
         modifier = modifier,
         progress = (temperature / 80f).coerceIn(0f, 1f),
-        label = isThrottling ? "THROTTLING" : "TEMP",
+        label = if (isThrottling) "THROTTLING" else "TEMP",
         valueText = "${temperature.toInt()}°C",
         gaugeColor = color,
         showGlow = isThrottling

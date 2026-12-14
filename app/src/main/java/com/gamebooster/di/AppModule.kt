@@ -3,8 +3,8 @@ package com.gamebooster.di
 import android.app.Application
 import android.content.Context
 import androidx.room.Room
-import com.gamebooster.data.source.local.{AppDatabase, GameDao, QuickAppDao, SettingsDao}
-import com.gamebooster.data.repository.{GameRepository, GameRepositoryImpl, SettingsRepository, SettingsRepositoryImpl, SystemStatsRepository, SystemStatsRepositoryImpl}
+import com.gamebooster.data.source.local.*
+import com.gamebooster.data.repository.*
 import com.gamebooster.domain.usecase.*
 import dagger.Module
 import dagger.Provides

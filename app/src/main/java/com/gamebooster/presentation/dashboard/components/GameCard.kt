@@ -1,4 +1,5 @@
 package com.gamebooster.presentation.dashboard.components
+import androidx.compose.ui.platform.LocalContext
 
 import androidx.compose.animation.animateFloatAsState
 import androidx.compose.animation.spring
@@ -338,4 +339,3 @@ private fun formatDuration(millis: Long): String {
 }
 
 // Import LocalContext
-import androidx.compose.ui.platform.LocalContext

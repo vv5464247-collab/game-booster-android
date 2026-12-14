@@ -28,7 +28,7 @@ interface SystemStatsRepository {
         GOOGLE("8.8.8.8", "8.8.4.4"),
         QUAD9("9.9.9.9", "149.112.112.112"),
         OPEN_DNS("208.67.222.222", "208.67.220.220"),
-        SYSTEM("system", "system")
+        SYSTEM("system", "system");
 
         val primary: String
         val secondary: String

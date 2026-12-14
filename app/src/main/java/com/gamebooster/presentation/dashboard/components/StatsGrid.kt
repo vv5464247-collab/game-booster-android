@@ -82,7 +82,7 @@ fun StatsGrid(
         StatTile(
             modifier = Modifier.weight(1f),
             icon = androidx.compose.material.icons.Icons.Default.DeviceThermostat,
-            label = if (stats.isThrottling) "THROTTLING" : "THERMAL",
+            label = if (stats.isThrottling) "THROTTLING" else "THERMAL",
             value = if (stats.isThrottling) "!!" else "OK",
             subValue = "STATUS",
             color = if (stats.isThrottling) CyberpunkColors.AccentRed else CyberpunkColors.AccentGreen
