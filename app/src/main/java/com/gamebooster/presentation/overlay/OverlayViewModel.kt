@@ -63,9 +63,8 @@ class OverlayViewModel @Inject constructor(
     private fun loadQuickApps() {
         viewModelScope.launch {
             manageQuickAppsUseCase.getAllQuickApps().collect { result ->
-                result.onSuccess { apps ->
-                    _quickApps.value = apps
-                }
+                if (result is Result.Success) { _quickApps.value = apps
+                 }
             }
         }
     }

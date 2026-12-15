@@ -1,5 +1,28 @@
 package com.gamebooster.presentation.permissions
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AddCircleOutline
+import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.ArrowForward
+import androidx.compose.material.icons.filled.BrightnessHigh
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.DoNotDisturbOn
+import androidx.compose.material.icons.filled.FlashOn
+import androidx.compose.material.icons.filled.PictureInPictureAlt
+import androidx.compose.material.icons.filled.RocketLaunch
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Shield
+import androidx.compose.material.icons.filled.TouchApp
+import androidx.compose.material.icons.filled.VpnLock
+import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.Close
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.animateFloatAsState
 import androidx.compose.animation.spring
@@ -76,7 +99,7 @@ fun PermissionOnboardingScreen(
             description = "Required for the floating in-game HUD overlay to show real-time stats and quick controls while gaming.",
             icon = androidx.compose.material.icons.Icons.Default.PictureInPictureAlt,
             isGranted = overlayGranted,
-            onRequest = { viewModel.requestOverlayPermission(LocalContext.current as android.app.Activity) },
+            onRequest = { viewModel.requestOverlayPermission(context as? android.app.Activity) },
             onNext = { viewModel.nextStep() }
         )
 
@@ -87,7 +110,7 @@ fun PermissionOnboardingScreen(
             description = "Allows the app to detect when a game is launched and automatically activate boost mode and overlay.",
             icon = androidx.compose.material.icons.Icons.Default.Apps,
             isGranted = usageStatsGranted,
-            onRequest = { viewModel.requestUsageStatsPermission(LocalContext.current as android.app.Activity) },
+            onRequest = { viewModel.requestUsageStatsPermission(context as? android.app.Activity) },
             onNext = { viewModel.nextStep() }
         )
 
@@ -98,7 +121,7 @@ fun PermissionOnboardingScreen(
             description = "Needed for auto-brightness lock and other system-level optimizations during gameplay.",
             icon = androidx.compose.material.icons.Icons.Default.Settings,
             isGranted = writeSettingsGranted,
-            onRequest = { viewModel.requestWriteSettingsPermission(LocalContext.current as android.app.Activity) },
+            onRequest = { viewModel.requestWriteSettingsPermission(context as? android.app.Activity) },
             onNext = { viewModel.nextStep() }
         )
 
@@ -109,7 +132,7 @@ fun PermissionOnboardingScreen(
             description = "Enables automatic DND mode when gaming to prevent notifications from interrupting your session.",
             icon = androidx.compose.material.icons.Icons.Default.DoNotDisturbOn,
             isGranted = notificationPolicyGranted,
-            onRequest = { viewModel.requestNotificationPolicyPermission(LocalContext.current as android.app.Activity) },
+            onRequest = { viewModel.requestNotificationPolicyPermission(context as? android.app.Activity) },
             onNext = { viewModel.nextStep() }
         )
 
@@ -117,7 +140,7 @@ fun PermissionOnboardingScreen(
         if (currentStep >= 4) {
             VpnPermissionStep(
                 isGranted = vpnGranted,
-                onRequest = { viewModel.requestVpnPermission(LocalContext.current as android.app.Activity) },
+                onRequest = { viewModel.requestVpnPermission(context as? android.app.Activity) },
                 onComplete = onComplete
             )
         }
@@ -273,7 +296,7 @@ fun PermissionStep(
                         )
                     } else if (isCompleted) {
                         Icon(
-                            imageVector = androidx.compose.material.icons.Icons.Default.CloseCircle,
+                            imageVector = androidx.compose.material.icons.Icons.Default.Close,
                             contentDescription = "Not granted",
                             tint = CyberpunkColors.AccentRed,
                             modifier = Modifier.size(24.dp)
