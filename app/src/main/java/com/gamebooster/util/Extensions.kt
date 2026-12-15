@@ -181,22 +181,27 @@ enum class NetworkQuality {
 }
 
 // Haptic Feedback
-fun androidx.compose.ui.platform.LocalHapticFeedback.current.performSuccess() {
-    performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.Success)
-}
-
-fun androidx.compose.ui.platform.LocalHapticFeedback.current.performWarning() {
-    performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.Warning)
-}
-
-fun androidx.compose.ui.platform.LocalHapticFeedback.current.performError() {
-    performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.Error)
-}
-
-fun androidx.compose.ui.platform.LocalHapticFeedback.current.performLongPress() {
+@androidx.compose.runtime.Composable
+fun androidx.compose.ui.hapticfeedback.HapticFeedback.performSuccess() {
     performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
 }
 
-fun androidx.compose.ui.platform.LocalHapticFeedback.current.performMedium() {
-    performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.Medium)
+@androidx.compose.runtime.Composable
+fun androidx.compose.ui.hapticfeedback.HapticFeedback.performWarning() {
+    performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+}
+
+@androidx.compose.runtime.Composable
+fun androidx.compose.ui.hapticfeedback.HapticFeedback.performError() {
+    performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+}
+
+@androidx.compose.runtime.Composable
+fun androidx.compose.ui.hapticfeedback.HapticFeedback.performLongPress() {
+    performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+}
+
+@androidx.compose.runtime.Composable
+fun androidx.compose.ui.hapticfeedback.HapticFeedback.performMedium() {
+    performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
 }

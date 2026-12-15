@@ -56,10 +56,10 @@ class SettingsViewModel @Inject constructor(
 
     private fun loadSettings() {
         viewModelScope.launch {
-            manageQuickAppsUseCase.getBoolean("dnd_enabled").onSuccess { _dndEnabled.value = it }
-            manageQuickAppsUseCase.getBoolean("brightness_lock_enabled").onSuccess { _brightnessLockEnabled.value = it }
-            manageQuickAppsUseCase.getBoolean("mistouch_prevention_enabled").onSuccess { _mistouchPreventionEnabled.value = it }
-            manageQuickAppsUseCase.getBoolean("auto_boost_enabled").onSuccess { _autoBoostEnabled.value = it }
+            manageQuickAppsUseCase.getBoolean("dnd_enabled").onSuccess { _dndEnabled.value = it ?: false }
+            manageQuickAppsUseCase.getBoolean("brightness_lock_enabled").onSuccess { _brightnessLockEnabled.value = it ?: false }
+            manageQuickAppsUseCase.getBoolean("mistouch_prevention_enabled").onSuccess { _mistouchPreventionEnabled.value = it ?: false }
+            manageQuickAppsUseCase.getBoolean("auto_boost_enabled").onSuccess { _autoBoostEnabled.value = it ?: false }
             manageQuickAppsUseCase.getInt("selected_dns").onSuccess { _selectedDns.value = it ?: 0 }
         }
     }

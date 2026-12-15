@@ -16,6 +16,9 @@ import android.widget.FrameLayout
 import androidx.compose.ui.platform.ComposeView
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.LifecycleRegistry
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.ViewModelStore
+import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.ViewModelProvider
 import com.gamebooster.presentation.overlay.OverlayView
 import com.gamebooster.presentation.overlay.OverlayViewModel
@@ -23,7 +26,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import timber.log.Timber
 
 @AndroidEntryPoint
-class FloatingOverlayService : Service() {
+class FloatingOverlayService : Service(), LifecycleOwner, ViewModelStoreOwner {
 
     private var windowManager: WindowManager? = null
     private var bubbleView: View? = null
@@ -37,6 +40,9 @@ class FloatingOverlayService : Service() {
     private var initialY = 0
 
     private val lifecycleRegistry = LifecycleRegistry(this)
+    private val appViewModelStore = ViewModelStore()
+    override val lifecycle: androidx.lifecycle.Lifecycle get() = lifecycleRegistry
+    override val viewModelStore: ViewModelStore get() = appViewModelStore
     private lateinit var overlayViewModel: OverlayViewModel
 
     override fun onCreate() {
@@ -45,7 +51,7 @@ class FloatingOverlayService : Service() {
         lifecycleRegistry.handleLifecycleEvent(androidx.lifecycle.Lifecycle.Event.ON_START)
         lifecycleRegistry.handleLifecycleEvent(androidx.lifecycle.Lifecycle.Event.ON_RESUME)
 
-        overlayViewModel = ViewModelProvider(this).get(OverlayViewModel::class.java)
+        overlayViewModel = ViewModelProvider(this, ViewModelProvider.AndroidViewModelFactory.getInstance(application)).get(OverlayViewModel::class.java)
         createBubble()
         createPanel()
     }
@@ -83,11 +89,11 @@ class FloatingOverlayService : Service() {
         params.x = 0
         params.y = resources.displayMetrics.heightPixels / 2
 
-        bubbleView = LayoutInflater.from(this).inflate(R.layout.overlay_floating_bubble, null)
+        bubbleView = LayoutInflater.from(this).inflate(com.gamebooster.R.layout.overlay_floating_bubble, null)
 
-        val bubbleContainer = bubbleView?.findViewById<FrameLayout>(R.id.bubble_container)
+        val bubbleContainer = bubbleView?.findViewById<FrameLayout>(com.gamebooster.R.id.bubble_container)
         val composeView = ComposeView(this).apply {
-            setViewCompositionStrategy(ComposeView.ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+            setViewCompositionStrategy(androidx.compose.ui.platform.ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
                 com.gamebooster.presentation.overlay.FloatingBubble(
                     onClick = { togglePanel() },
@@ -124,11 +130,11 @@ class FloatingOverlayService : Service() {
         params.x = 0
         params.y = 0
 
-        panelView = LayoutInflater.from(this).inflate(R.layout.overlay_quick_panel, null)
+        panelView = LayoutInflater.from(this).inflate(com.gamebooster.R.layout.overlay_quick_panel, null)
 
-        val panelContainer = panelView?.findViewById<FrameLayout>(R.id.panel_container)
+        val panelContainer = panelView?.findViewById<FrameLayout>(com.gamebooster.R.id.panel_container)
         val composeView = ComposeView(this).apply {
-            setViewCompositionStrategy(ComposeView.ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+            setViewCompositionStrategy(androidx.compose.ui.platform.ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
             setContent {
                 OverlayView(
                     viewModel = overlayViewModel,

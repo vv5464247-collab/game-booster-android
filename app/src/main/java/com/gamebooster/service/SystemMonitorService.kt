@@ -70,7 +70,7 @@ class SystemMonitorService : Service() {
             ramFree = ram[2],
             cpuLoad = cpu,
             cpuTemperature = temp,
-            batteryLevel = battery[0],
+            batteryLevel = battery[0].toFloat(),
             batteryTemperature = battery[1],
             networkPing = 0, // Updated by ping monitor
             networkPacketLoss = 0f,
@@ -139,7 +139,7 @@ class SystemMonitorService : Service() {
 
     override fun onDestroy() {
         isRunning = false
-        scope.cancel()
+        kotlinx.coroutines.Job().cancel()
         statsChannel.close()
         super.onDestroy()
     }

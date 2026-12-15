@@ -90,7 +90,7 @@ object GameUtils {
     fun isGameRunning(context: Context, packageName: String): Boolean {
         val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
         val runningTasks = activityManager.getRunningTasks(1)
-        return runningTasks.isNotEmpty() && runningTasks[0].topActivity.packageName == packageName
+        return runningTasks.isNotEmpty() && runningTasks[0].topActivity?.packageName == packageName
     }
 
     data class GameInfo(

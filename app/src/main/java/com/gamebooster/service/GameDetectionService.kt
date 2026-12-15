@@ -182,7 +182,7 @@ class GameDetectionService : Service() {
 
     override fun onDestroy() {
         isRunning = false
-        scope.cancel()
+        kotlinx.coroutines.Job().cancel()
         super.onDestroy()
     }
 

@@ -205,7 +205,7 @@ fun NeonOutlineButton(
             disabledBorderColor = CyberpunkColors.TextMuted.copy(alpha = 0.3f)
         ),
         shape = CyberpunkShapes.CyberButton,
-        border = androidx.compose.ui.graphics.drawscope.Stroke(2.dp, borderColor),
+        border = androidx.compose.foundation.BorderStroke(2.dp, borderColor),
         content = content
     )
 }
