@@ -127,3 +127,4 @@ class SettingsViewModel @Inject constructor(
             networkFirewallUseCase(enabled, gamePackage)
         }
 }
+}
