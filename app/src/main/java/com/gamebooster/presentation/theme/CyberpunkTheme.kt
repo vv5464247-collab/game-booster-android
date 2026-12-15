@@ -6,6 +6,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.graphics.graphicsLayer
@@ -157,7 +158,7 @@ fun GlassCard(
             contentColor = CyberpunkColors.TextPrimary
         ),
         shape = CyberpunkShapes.CyberCard,
-        elevation = androidx.compose.material3.CardDefaults.cardElevation(defaultElevation = elevation)
+        elevation = androidx.compose.material3.CardDefaults.cardElevation(defaultElevation = elevation.dp)
     ) {
         content()
     }

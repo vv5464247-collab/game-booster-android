@@ -10,10 +10,10 @@ import androidx.compose.ui.unit.sp
 object CyberpunkTypography {
 
     // Using system fonts with custom weights for cyberpunk feel
-    val FontFamily: FontFamily = FontFamily.Default
+    val AppFontFamily: FontFamily = FontFamily.Default
 
     val DisplayLarge = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 57.sp,
         letterSpacing = -0.25.sp,
@@ -21,7 +21,7 @@ object CyberpunkTypography {
     )
 
     val DisplayMedium = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 45.sp,
         letterSpacing = 0.sp,
@@ -29,7 +29,7 @@ object CyberpunkTypography {
     )
 
     val DisplaySmall = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 36.sp,
         letterSpacing = 0.sp,
@@ -37,7 +37,7 @@ object CyberpunkTypography {
     )
 
     val HeadlineLarge = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 32.sp,
         letterSpacing = 0.sp,
@@ -45,7 +45,7 @@ object CyberpunkTypography {
     )
 
     val HeadlineMedium = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 28.sp,
         letterSpacing = 0.sp,
@@ -53,7 +53,7 @@ object CyberpunkTypography {
     )
 
     val HeadlineSmall = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 24.sp,
         letterSpacing = 0.sp,
@@ -61,7 +61,7 @@ object CyberpunkTypography {
     )
 
     val TitleLarge = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.Medium,
         fontSize = 22.sp,
         letterSpacing = 0.sp,
@@ -69,7 +69,7 @@ object CyberpunkTypography {
     )
 
     val TitleMedium = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.Medium,
         fontSize = 16.sp,
         letterSpacing = 0.15.sp,
@@ -77,7 +77,7 @@ object CyberpunkTypography {
     )
 
     val TitleSmall = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.Medium,
         fontSize = 14.sp,
         letterSpacing = 0.1.sp,
@@ -85,7 +85,7 @@ object CyberpunkTypography {
     )
 
     val BodyLarge = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
         letterSpacing = 0.5.sp,
@@ -93,7 +93,7 @@ object CyberpunkTypography {
     )
 
     val BodyMedium = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 14.sp,
         letterSpacing = 0.25.sp,
@@ -101,7 +101,7 @@ object CyberpunkTypography {
     )
 
     val BodySmall = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
         letterSpacing = 0.4.sp,
@@ -109,7 +109,7 @@ object CyberpunkTypography {
     )
 
     val LabelLarge = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.SemiBold,
         fontSize = 14.sp,
         letterSpacing = 0.1.sp,
@@ -117,7 +117,7 @@ object CyberpunkTypography {
     )
 
     val LabelMedium = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.Medium,
         fontSize = 12.sp,
         letterSpacing = 0.5.sp,
@@ -125,7 +125,7 @@ object CyberpunkTypography {
     )
 
     val LabelSmall = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.Medium,
         fontSize = 11.sp,
         letterSpacing = 0.5.sp,
@@ -134,7 +134,7 @@ object CyberpunkTypography {
 
     // Custom Cyberpunk Styles
     val NeonTitle = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 28.sp,
         letterSpacing = 2.sp,
@@ -142,7 +142,7 @@ object CyberpunkTypography {
     )
 
     val NeonLabel = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.Medium,
         fontSize = 12.sp,
         letterSpacing = 1.5.sp,
@@ -150,7 +150,7 @@ object CyberpunkTypography {
     )
 
     val MetricValue = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 32.sp,
         letterSpacing = 0.sp,
@@ -158,7 +158,7 @@ object CyberpunkTypography {
     )
 
     val MetricLabel = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.Medium,
         fontSize = 11.sp,
         letterSpacing = 1.2.sp,
@@ -166,7 +166,7 @@ object CyberpunkTypography {
     )
 
     val ButtonText = TextStyle(
-        fontFamily = FontFamily,
+        fontFamily = AppFontFamily,
         fontWeight = FontWeight.Bold,
         fontSize = 14.sp,
         letterSpacing = 1.5.sp,

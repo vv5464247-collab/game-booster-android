@@ -68,6 +68,7 @@ class SettingsViewModel @Inject constructor(
             if (dnsRes is Result.Success) _selectedDns.value = dnsRes.data?.toIntOrNull() ?: 0
         }
     }
+    }
 
     fun setQuickApp(slotIndex: Int, packageName: String, label: String, iconUrl: String?) {
         viewModelScope.launch {
