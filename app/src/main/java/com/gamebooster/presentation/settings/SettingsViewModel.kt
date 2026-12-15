@@ -126,6 +126,4 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             networkFirewallUseCase(enabled, gamePackage)
         }
-    }
-}
 }
