@@ -99,7 +99,7 @@ fun PermissionOnboardingScreen(
             description = "Required for the floating in-game HUD overlay to show real-time stats and quick controls while gaming.",
             icon = androidx.compose.material.icons.Icons.Default.PictureInPictureAlt,
             isGranted = overlayGranted,
-            onRequest = { viewModel.requestOverlayPermission(context as? android.app.Activity) },
+            onRequest = { viewModel.requestOverlayPermission(context as android.app.Activity) },
             onNext = { viewModel.nextStep() }
         )
 
@@ -110,7 +110,7 @@ fun PermissionOnboardingScreen(
             description = "Allows the app to detect when a game is launched and automatically activate boost mode and overlay.",
             icon = androidx.compose.material.icons.Icons.Default.Apps,
             isGranted = usageStatsGranted,
-            onRequest = { viewModel.requestUsageStatsPermission(context as? android.app.Activity) },
+            onRequest = { viewModel.requestUsageStatsPermission(context as android.app.Activity) },
             onNext = { viewModel.nextStep() }
         )
 
@@ -121,7 +121,7 @@ fun PermissionOnboardingScreen(
             description = "Needed for auto-brightness lock and other system-level optimizations during gameplay.",
             icon = androidx.compose.material.icons.Icons.Default.Settings,
             isGranted = writeSettingsGranted,
-            onRequest = { viewModel.requestWriteSettingsPermission(context as? android.app.Activity) },
+            onRequest = { viewModel.requestWriteSettingsPermission(context as android.app.Activity) },
             onNext = { viewModel.nextStep() }
         )
 
@@ -132,7 +132,7 @@ fun PermissionOnboardingScreen(
             description = "Enables automatic DND mode when gaming to prevent notifications from interrupting your session.",
             icon = androidx.compose.material.icons.Icons.Default.DoNotDisturbOn,
             isGranted = notificationPolicyGranted,
-            onRequest = { viewModel.requestNotificationPolicyPermission(context as? android.app.Activity) },
+            onRequest = { viewModel.requestNotificationPolicyPermission(context as android.app.Activity) },
             onNext = { viewModel.nextStep() }
         )
 
@@ -140,7 +140,7 @@ fun PermissionOnboardingScreen(
         if (currentStep >= 4) {
             VpnPermissionStep(
                 isGranted = vpnGranted,
-                onRequest = { viewModel.requestVpnPermission(context as? android.app.Activity) },
+                onRequest = { viewModel.requestVpnPermission(context as android.app.Activity) },
                 onComplete = onComplete
             )
         }

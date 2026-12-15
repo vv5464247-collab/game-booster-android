@@ -1,5 +1,14 @@
 package com.gamebooster.presentation.overlay
 
+import androidx.compose.ui.graphics.graphicsLayer
+
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.ui.draw.clip
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.CameraAlt
+import androidx.compose.material.icons.filled.Videocam
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.material.icons.Icons
@@ -462,7 +471,7 @@ fun MediaControlsRow(
                     contentDescription = null,
                     modifier = Modifier.size(18.dp)
                 )
-                Spacer(modifier = Modifier.width(6.dp))
+                androidx.compose.foundation.layout.Spacer(modifier = Modifier.width(6.dp))
                 Text(text = "SCREENSHOT", style = CyberpunkTypography.LabelSmall)
             }
         }
@@ -482,7 +491,7 @@ fun MediaControlsRow(
                     contentDescription = null,
                     modifier = Modifier.size(18.dp)
                 )
-                Spacer(modifier = Modifier.width(6.dp))
+                androidx.compose.foundation.layout.Spacer(modifier = Modifier.width(6.dp))
                 Text(text = "RECORD", style = CyberpunkTypography.LabelSmall)
             }
         }
@@ -504,9 +513,9 @@ fun FloatingBubble(
             .border(width = 2.dp, color = CyberpunkColors.PrimaryNeon)
             .clickable(onClick = onClick)
             .graphicsLayer {
-                this.scaleX = scale
-                this.scaleY = scale
-                this.rotationZ = rotation
+                scaleX = scale
+                scaleY = scale
+                rotationZ = rotation
             }
             .animateContentSize()
     ) {

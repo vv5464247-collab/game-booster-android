@@ -1,5 +1,7 @@
 package com.gamebooster.presentation.overlay
 
+import com.gamebooster.domain.model.Result
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gamebooster.data.model.QuickApp
