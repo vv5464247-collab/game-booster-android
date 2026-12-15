@@ -10,7 +10,7 @@ import androidx.compose.ui.unit.sp
 object CyberpunkTypography {
 
     // Using system fonts with custom weights for cyberpunk feel
-    val FontFamily = FontFamily.Default
+    val FontFamily: FontFamily = FontFamily.Default
 
     val DisplayLarge = TextStyle(
         fontFamily = FontFamily,

@@ -2,6 +2,7 @@ package com.gamebooster.presentation.settings
 
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -47,13 +49,13 @@ fun SettingsScreen(
     viewModel: SettingsViewModel = androidx.lifecycle.viewmodel.compose.viewModel(),
     onBackClick: () -> Unit
 ) {
-    val quickApps by viewModel.quickApps.collectAsStateWithLifecycle()
-    val dndEnabled by viewModel.dndEnabled.collectAsStateWithLifecycle()
-    val brightnessLockEnabled by viewModel.brightnessLockEnabled.collectAsStateWithLifecycle()
-    val mistouchPreventionEnabled by viewModel.mistouchPreventionEnabled.collectAsStateWithLifecycle()
-    val autoBoostEnabled by viewModel.autoBoostEnabled.collectAsStateWithLifecycle()
-    val vpnEnabled by viewModel.vpnEnabled.collectAsStateWithLifecycle()
-    val selectedDns by viewModel.selectedDns.collectAsStateWithLifecycle()
+    val quickApps by viewModel.quickApps.collectAsState()
+    val dndEnabled by viewModel.dndEnabled.collectAsState()
+    val brightnessLockEnabled by viewModel.brightnessLockEnabled.collectAsState()
+    val mistouchPreventionEnabled by viewModel.mistouchPreventionEnabled.collectAsState()
+    val autoBoostEnabled by viewModel.autoBoostEnabled.collectAsState()
+    val vpnEnabled by viewModel.vpnEnabled.collectAsState()
+    val selectedDns by viewModel.selectedDns.collectAsState()
 
     Column(
         modifier = Modifier.fillMaxSize(),

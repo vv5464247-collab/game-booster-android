@@ -70,7 +70,7 @@ class SystemMonitorService : Service() {
             ramFree = ram[2],
             cpuLoad = cpu,
             cpuTemperature = temp,
-            batteryLevel = battery[0].toFloat(),
+            batteryLevel = battery[0],
             batteryTemperature = battery[1].toFloat(),
             networkPing = 0, // Updated by ping monitor
             networkPacketLoss = 0f,

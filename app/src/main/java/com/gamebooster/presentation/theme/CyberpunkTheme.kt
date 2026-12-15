@@ -5,6 +5,11 @@ import android.content.Context
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
@@ -39,7 +44,6 @@ private val DarkColorScheme = darkColorScheme(
     inverseSurface = CyberpunkColors.Background,
     inverseOnSurface = CyberpunkColors.TextPrimary,
     inversePrimary = CyberpunkColors.PrimaryNeon,
-    shadow = Color.Black,
     scrim = Color.Black,
     surfaceTint = CyberpunkColors.PrimaryNeon
 )
@@ -62,7 +66,7 @@ fun CyberpunkTheme(
         colorScheme = DarkColorScheme,
         typography = CyberpunkTypography.toMaterialTypography(),
         shapes = CyberpunkShapes.toMaterialShapes(),
-        content = content
+        content = { content() }
     )
 }
 
@@ -181,7 +185,7 @@ fun NeonButton(
         enabled = enabled,
         colors = colors,
         shape = shape,
-        content = content
+        content = { content() }
     )
 }
 
@@ -200,12 +204,10 @@ fun NeonOutlineButton(
         enabled = enabled,
         colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(
             contentColor = contentColor,
-            borderColor = borderColor,
             disabledContentColor = CyberpunkColors.TextMuted.copy(alpha = 0.5f),
-            disabledBorderColor = CyberpunkColors.TextMuted.copy(alpha = 0.3f)
         ),
         shape = CyberpunkShapes.CyberButton,
         border = androidx.compose.foundation.BorderStroke(2.dp, borderColor),
-        content = content
+        content = { content() }
     )
 }
