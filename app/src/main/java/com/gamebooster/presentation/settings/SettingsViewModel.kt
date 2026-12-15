@@ -125,6 +125,5 @@ class SettingsViewModel @Inject constructor(
         _vpnEnabled.value = enabled
         viewModelScope.launch {
             networkFirewallUseCase(enabled, gamePackage)
-        }
 }
 }
