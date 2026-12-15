@@ -25,12 +25,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
 import com.gamebooster.data.model.QuickApp
+import com.gamebooster.presentation.dashboard.components.QuickToggleTile
 import com.gamebooster.presentation.theme.CyberpunkColors
 import com.gamebooster.presentation.theme.CyberpunkShapes
 import com.gamebooster.presentation.theme.CyberpunkTheme

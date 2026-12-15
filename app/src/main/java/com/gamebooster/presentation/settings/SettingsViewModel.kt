@@ -56,25 +56,32 @@ class SettingsViewModel @Inject constructor(
 
     private fun loadSettings() {
         viewModelScope.launch {
-            manageQuickAppsUseCase.getBoolean("dnd_enabled").onSuccess { _dndEnabled.value = it ?: false }
-            manageQuickAppsUseCase.getBoolean("brightness_lock_enabled").onSuccess { _brightnessLockEnabled.value = it ?: false }
-            manageQuickAppsUseCase.getBoolean("mistouch_prevention_enabled").onSuccess { _mistouchPreventionEnabled.value = it ?: false }
-            manageQuickAppsUseCase.getBoolean("auto_boost_enabled").onSuccess { _autoBoostEnabled.value = it ?: false }
-            manageQuickAppsUseCase.getInt("selected_dns").onSuccess { _selectedDns.value = it ?: 0 }
+            val dndRes = manageQuickAppsUseCase.getBoolean("dnd_enabled")
+            if (dndRes is Result.Success) _dndEnabled.value = dndRes.data
+            val brightRes = manageQuickAppsUseCase.getBoolean("brightness_lock_enabled")
+            if (brightRes is Result.Success) _brightnessLockEnabled.value = brightRes.data
+            val mistouchRes = manageQuickAppsUseCase.getBoolean("mistouch_prevention_enabled")
+            if (mistouchRes is Result.Success) _mistouchPreventionEnabled.value = mistouchRes.data
+            val autoRes = manageQuickAppsUseCase.getBoolean("auto_boost_enabled")
+            if (autoRes is Result.Success) _autoBoostEnabled.value = autoRes.data
+            val dnsRes = manageQuickAppsUseCase.getString("selected_dns")
+            if (dnsRes is Result.Success) _selectedDns.value = dnsRes.data?.toIntOrNull() ?: 0
         }
     }
 
     fun setQuickApp(slotIndex: Int, packageName: String, label: String, iconUrl: String?) {
         viewModelScope.launch {
-            manageQuickAppsUseCase.setQuickApp(slotIndex, packageName, label, iconUrl)
-                .onSuccess { loadQuickApps() }
+            if (manageQuickAppsUseCase.setQuickApp(slotIndex, packageName, label, iconUrl) is Result.Success) {
+                loadQuickApps()
+            }
         }
     }
 
     fun clearQuickAppSlot(slotIndex: Int) {
         viewModelScope.launch {
-            manageQuickAppsUseCase.clearQuickAppSlot(slotIndex)
-                .onSuccess { loadQuickApps() }
+            if (manageQuickAppsUseCase.clearQuickAppSlot(slotIndex) is Result.Success) {
+                loadQuickApps()
+            }
         }
     }
 
@@ -109,7 +116,7 @@ class SettingsViewModel @Inject constructor(
     fun setSelectedDns(index: Int) {
         _selectedDns.value = index
         viewModelScope.launch {
-            manageQuickAppsUseCase.putInt("selected_dns", index)
+            manageQuickAppsUseCase.putString("selected_dns", index.toString())
         }
     }
 

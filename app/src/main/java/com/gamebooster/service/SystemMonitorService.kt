@@ -71,7 +71,7 @@ class SystemMonitorService : Service() {
             cpuLoad = cpu,
             cpuTemperature = temp,
             batteryLevel = battery[0].toFloat(),
-            batteryTemperature = battery[1],
+            batteryTemperature = battery[1].toFloat(),
             networkPing = 0, // Updated by ping monitor
             networkPacketLoss = 0f,
             fps = 0, // Updated by GameManager
