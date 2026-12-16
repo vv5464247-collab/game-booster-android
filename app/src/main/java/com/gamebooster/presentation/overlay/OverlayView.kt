@@ -539,3 +539,23 @@ fun FloatingBubble(
         }
     }
 }
+
+
+@androidx.compose.runtime.Composable
+fun OverlayBubble(
+    modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier,
+    onClick: () -> Unit = {}
+) {
+    androidx.compose.foundation.layout.Box(
+        modifier = modifier
+            .androidx.compose.ui.draw.clip(androidx.compose.foundation.shape.CircleShape)
+            .androidx.compose.foundation.background(com.gamebooster.presentation.theme.CyberpunkColors.PrimaryNeon)
+            .androidx.compose.foundation.clickable(onClick = onClick),
+        contentAlignment = androidx.compose.ui.Alignment.Center
+    ) {
+        androidx.compose.material3.Text(
+            text = "GB",
+            color = com.gamebooster.presentation.theme.CyberpunkColors.TextOnNeon
+        )
+    }
+}
