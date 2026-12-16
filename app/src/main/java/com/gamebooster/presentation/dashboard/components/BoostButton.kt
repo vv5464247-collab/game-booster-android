@@ -1,5 +1,13 @@
 package com.gamebooster.presentation.dashboard.components
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.vectorResource
+import androidx.compose.ui.text.font.FontWeight
+
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,11 +17,7 @@ import androidx.compose.material.icons.filled.RocketLaunch
 import androidx.compose.material.icons.filled.Sync
 import androidx.compose.ui.graphics.graphicsLayer
 
-import androidx.compose.animation.animateFloatAsState
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.spring
-import androidx.compose.animation.tween
-import androidx.compose.foundation.ClickableMetadata
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -74,7 +78,7 @@ fun BoostButton(
     LaunchedEffect(isLoading) {
         if (isLoading) {
             // Start scanning animation
-            androidx.compose.runtime.SnapshotStateList<Float>().also { list ->
+            androidx.compose.runtime.mutableStateListOf<Float>().also { list ->
                 // We'll use a simple rotation for the scan line
             }
             // Pulse animation
@@ -182,7 +186,7 @@ fun BoostButton(
                             color = if (isLoading) CyberpunkColors.SecondaryNeon else displayBorderColor
                         )
                     )
-                    if (!isLoading && ramFreed == 0) {
+                    if (!isLoading && ramFreed == 0L) {
                         Text(
                             text = "TAP TO OPTIMIZE & LAUNCH GAME",
                             style = CyberpunkTypography.NeonLabel.copy(color = CyberpunkColors.TextMuted)
@@ -263,7 +267,7 @@ fun QuickBoostButton(
         ) {
             if (isLoading) {
                 androidx.compose.material.icons.Icons.Default.Sync
-                    .toImageVector()
+                    
                     .let { vec ->
                         Icon(
                             imageVector = vec,

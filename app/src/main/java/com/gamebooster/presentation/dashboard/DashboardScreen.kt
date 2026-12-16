@@ -394,7 +394,7 @@ class EmptySystemStatsRepository : com.gamebooster.data.repository.SystemStatsRe
     override suspend fun startPingMonitor(target: String) {}
     override suspend fun stopPingMonitor() {}
     override fun observePing() = kotlinx.coroutines.flow.flowOf(0)
-    override suspend fun switchDns(dns: DnsProvider) = false
+    override suspend fun switchDns(dns: String) = false
     override suspend fun setDoNotDisturb(enabled: Boolean) = false
     override suspend fun setBrightnessLock(enabled: Boolean, level: Int) = false
     override suspend fun setMistouchPrevention(enabled: Boolean) = false

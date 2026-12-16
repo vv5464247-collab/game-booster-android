@@ -1,5 +1,8 @@
 package com.gamebooster.presentation.dashboard.components
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.collectAsState
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 
@@ -87,13 +90,13 @@ fun CircularGauge(
             sweepAngle = sweepAngle,
             useCenter = false,
             topLeft = Offset(center.x - radius, center.y - radius),
-            size = Size(radius * 2, radius * 2),
+            size = Size((radius * 2).toFloat(), (radius * 2).toFloat()),
             style = androidx.compose.ui.graphics.drawscope.Stroke(width = strokeWidth, cap = androidx.compose.ui.graphics.StrokeCap.Round)
         )
 
         // Inner glow on progress end
         if (progress > 0.1f) {
-            val angleRad = Math.toRadians(startAngle + sweepAngle)
+            val angleRad = Math.toRadians((startAngle + sweepAngle).toDouble())
             val endX = center.x + radius * Math.cos(angleRad).toFloat()
             val endY = center.y + radius * Math.sin(angleRad).toFloat()
             drawCircle(

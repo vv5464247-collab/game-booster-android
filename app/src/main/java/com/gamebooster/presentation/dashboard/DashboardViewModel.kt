@@ -54,7 +54,7 @@ class DashboardViewModel @Inject constructor(
             getGamesUseCase().collect { result ->
                 result.onSuccess { games ->
                     _games.value = games
-                }.onError { error ->
+                }.onFailure { error ->
                     // Handle error
                 }
             }
@@ -97,7 +97,7 @@ class DashboardViewModel @Inject constructor(
                     _lastRamFreed.value = launchResult.ramFreed
                     _gameModeActive.value = launchResult.gameModeActivated
                     // Launch the actual game here (handled in UI layer)
-                }.onError { error ->
+                }.onFailure { error ->
                     // Handle error
                 }.also {
                     _isBoosting.value = false
