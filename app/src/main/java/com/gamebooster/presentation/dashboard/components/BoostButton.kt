@@ -1,5 +1,14 @@
 package com.gamebooster.presentation.dashboard.components
 
+import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.RocketLaunch
+import androidx.compose.material.icons.filled.Sync
+import androidx.compose.ui.graphics.graphicsLayer
+
 import androidx.compose.animation.animateFloatAsState
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.spring
@@ -81,7 +90,7 @@ fun BoostButton(
     }
 
     // Color pulse based on ram freed
-    val displayBorderColor = if (ramFreed > 0) {
+    val displayBorderColor = if (ramFreed > 0L) {
         CyberpunkColors.AccentGreen
     } else if (isLoading) {
         CyberpunkColors.SecondaryNeon
@@ -94,8 +103,8 @@ fun BoostButton(
             .fillMaxWidth()
             .height(140.dp)
             .graphicsLayer {
-                this.scaleX = pulseScale
-                this.scaleY = pulseScale
+                scaleX = pulseScale
+                scaleY = pulseScale
             }
             .clip(CyberpunkShapes.CyberCard)
             .border(
@@ -127,7 +136,7 @@ fun BoostButton(
                         .fillMaxWidth()
                         .height(2.dp)
                         .graphicsLayer {
-                            this.translationY = (scanAngle / 360f * 140.dp.toPx()) - 70.dp.toPx()
+                            translationY = (scanAngle / 360f * 140.dp.toPx()) - 70.dp.toPx()
                         }
                         .background(
                             CyberpunkColors.PrimaryNeon.copy(alpha = 0.6f)
@@ -155,7 +164,7 @@ fun BoostButton(
                         modifier = Modifier
                             .size(32.dp)
                             .graphicsLayer {
-                                this.rotationZ = if (isLoading) scanAngle else 0f
+                                rotationZ = if (isLoading) scanAngle else 0f
                             }
                     )
                 }
@@ -164,7 +173,7 @@ fun BoostButton(
                     Text(
                         text = if (isLoading) {
                             "OPTIMIZING SYSTEM..."
-                        } else if (ramFreed > 0) {
+                        } else if (ramFreed > 0L) {
                             "BOOSTED! ${formatBytes(ramFreed)} FREED"
                         } else {
                             "BOOST & LAUNCH"
@@ -178,7 +187,7 @@ fun BoostButton(
                             text = "TAP TO OPTIMIZE & LAUNCH GAME",
                             style = CyberpunkTypography.NeonLabel.copy(color = CyberpunkColors.TextMuted)
                         )
-                    } else if (ramFreed > 0) {
+                    } else if (ramFreed > 0L) {
                         Text(
                             text = "READY TO LAUNCH",
                             style = CyberpunkTypography.NeonLabel.copy(color = CyberpunkColors.AccentGreen)
@@ -262,7 +271,7 @@ fun QuickBoostButton(
                             modifier = Modifier
                                 .size(20.dp)
                                 .graphicsLayer {
-                                    this.rotationZ = (System.currentTimeMillis() % 3600) / 10f
+                                    rotationZ = (System.currentTimeMillis() % 3600) / 10f
                                 }
                         )
                     }
