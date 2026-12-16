@@ -66,7 +66,8 @@ class OverlayViewModel @Inject constructor(
         viewModelScope.launch {
             manageQuickAppsUseCase.getAllQuickApps().collect { result ->
                 if (result is Result.Success) {
-                val apps = result.data _quickApps.value = apps
+                val apps = result.data
+                    _quickApps.value = apps
                  }
             }
         }
