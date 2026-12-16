@@ -1,5 +1,17 @@
 package com.gamebooster.presentation.dashboard
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.PictureInPictureAlt
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.VideogameAssetOff
+import androidx.compose.ui.tooling.preview.Preview
+import com.gamebooster.domain.usecase.BoostAndLaunchUseCase
+import com.gamebooster.domain.usecase.GetGamesUseCase
+import com.gamebooster.domain.usecase.OptimizeRamUseCase
+import com.gamebooster.domain.usecase.ToggleGameModeUseCase
+import com.gamebooster.presentation.dashboard.components.AddGameCard
+import com.gamebooster.presentation.dashboard.components.GameCard
+
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.animateFloatAsState
 import androidx.compose.animation.spring
@@ -279,8 +291,7 @@ fun GamesSection(
         } else {
             LazyColumn(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(displayGames) { game ->
                     GameCard(
@@ -394,7 +405,7 @@ class EmptySystemStatsRepository : com.gamebooster.data.repository.SystemStatsRe
     override suspend fun startPingMonitor(target: String) {}
     override suspend fun stopPingMonitor() {}
     override fun observePing() = kotlinx.coroutines.flow.flowOf(0)
-    override suspend fun switchDns(dns: String) = false
+    override suspend fun switchDns(dns: com.gamebooster.data.repository.SystemStatsRepository.DnsProvider) = false
     override suspend fun setDoNotDisturb(enabled: Boolean) = false
     override suspend fun setBrightnessLock(enabled: Boolean, level: Int) = false
     override suspend fun setMistouchPrevention(enabled: Boolean) = false
