@@ -1,5 +1,13 @@
 package com.gamebooster.presentation.dashboard.components
 
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.draw.clip
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BatteryChargingFull
+import androidx.compose.material.icons.filled.DeviceThermostat
+import androidx.compose.material.icons.filled.VideogameAsset
+import androidx.compose.material.icons.filled.Wifi
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,7 +45,7 @@ fun StatsGrid(
         // Battery Tile
         StatTile(
             modifier = Modifier.weight(1f),
-            icon = androidx.compose.material.icons.Icons.Default.Battery,
+            icon = androidx.compose.material.icons.Icons.Default.BatteryChargingFull,
             label = "BATTERY",
             value = "${stats.batteryLevel}%",
             subValue = "${stats.batteryTemperature.toInt()}°C",
