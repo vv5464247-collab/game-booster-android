@@ -110,9 +110,7 @@ class DashboardViewModel @Inject constructor(
         _isBoosting.value = true
         viewModelScope.launch {
             val result = optimizeRamUseCase()
-            result.fold(onSuccess = { freed ->
-                _lastRamFreed.value = freed
-            }
+            when (result) { is com.gamebooster.domain.model.Result.Success -> _lastRamFreed.value = result.data; else -> {} }
             try { Thread.sleep(1500) } catch (e: InterruptedException) {}
             _isBoosting.value = false
         }
@@ -122,12 +120,7 @@ class DashboardViewModel @Inject constructor(
         _selectedGame.value?.let { game ->
             viewModelScope.launch {
                 val result = toggleGameModeUseCase(game.packageName, enable)
-                result.fold(
- onSuccess = { success ->
-                    _gameModeActive.value = success && enable
-                 },
- onFailure = { /* Handle error */ }
- )
+                when (result) { is com.gamebooster.domain.model.Result.Success -> _gameModeActive.value = result.data && enable; else -> {} }
         }
     }
 
@@ -153,4 +146,5 @@ class DashboardViewModel @Inject constructor(
     fun updateSystemStats(stats: SystemStats) {
         _systemStats.value = stats
     }
+}
 }
