@@ -1,5 +1,7 @@
 package com.gamebooster.presentation.overlay
 
+import androidx.compose.foundation.clickable
+
 import androidx.compose.foundation.border
 
 import androidx.compose.ui.graphics.graphicsLayer
