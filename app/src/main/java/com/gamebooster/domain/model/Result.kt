@@ -25,3 +25,13 @@ fun <T, R> Result<T>.map(transform: (T) -> R): Result<R> = when (this) {
 val <T> Result<T>.isSuccess: Boolean get() = this is Result.Success
 val <T> Result<T>.isError: Boolean get() = this is Result.Error
 val <T> Result<T>.isLoading: Boolean get() = this is Result.Loading
+
+
+inline fun <T, R> Result<T>.fold(
+    onSuccess: (value: T) -> R,
+    onFailure: (exception: Throwable) -> R
+): R = when (this) {
+    is Result.Success -> onSuccess(data)
+    is Result.Error -> onFailure(exception)
+    is Result.Loading -> onFailure(IllegalStateException("Loading"))
+}
