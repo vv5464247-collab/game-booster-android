@@ -24,8 +24,6 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.animateFloatAsState
-import androidx.compose.animation.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box

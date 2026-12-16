@@ -1,10 +1,11 @@
 package com.gamebooster.presentation.overlay
 
+import androidx.compose.ui.graphics.graphicsLayer
+
 import androidx.compose.foundation.clickable
 
 import androidx.compose.foundation.border
 
-import androidx.compose.ui.graphics.graphicsLayer
 
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.RowScope
@@ -37,8 +38,6 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.animateFloatAsState
-import androidx.compose.animation.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box

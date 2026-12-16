@@ -1,5 +1,7 @@
 package com.gamebooster.presentation.dashboard.components
 
+import androidx.compose.ui.graphics.graphicsLayer
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -15,7 +17,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.RocketLaunch
 import androidx.compose.material.icons.filled.Sync
-import androidx.compose.ui.graphics.graphicsLayer
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
