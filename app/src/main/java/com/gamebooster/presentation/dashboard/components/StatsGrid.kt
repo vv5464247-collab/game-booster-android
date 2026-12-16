@@ -1,5 +1,7 @@
 package com.gamebooster.presentation.dashboard.components
 
+import androidx.compose.foundation.border
+
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.draw.clip
 import androidx.compose.material.icons.Icons

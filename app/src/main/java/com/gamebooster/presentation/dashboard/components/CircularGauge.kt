@@ -1,5 +1,8 @@
 package com.gamebooster.presentation.dashboard.components
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+
 import androidx.compose.animation.animateFloatAsState
 import androidx.compose.animation.spring
 import androidx.compose.foundation.Canvas
