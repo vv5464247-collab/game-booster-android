@@ -52,4 +52,9 @@ class DashboardViewModel @Inject constructor(
     private fun loadGames() {
         viewModelScope.launch {
             getGamesUseCase().collect { result ->
-                    when (result) { is com.gamebooster.domain.model.Result.Success -> _games.value = result.data; else -> {} }
+                    when (result) {
+                        is com.gamebooster.domain.model.Result.Success -> {
+                            _games.value = result.data
+                        }
+                        else -> {}
+                    }
