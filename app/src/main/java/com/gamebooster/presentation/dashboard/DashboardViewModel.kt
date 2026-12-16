@@ -52,9 +52,9 @@ class DashboardViewModel @Inject constructor(
     private fun loadGames() {
         viewModelScope.launch {
             getGamesUseCase().collect { result ->
-                result.onSuccess { games ->
+                result.fold(onSuccess = { games ->
                     _games.value = games
-                }.onFailure { error ->
+                }, onFailure = { error ->
                     // Handle error
                 }
             }
@@ -93,11 +93,11 @@ class DashboardViewModel @Inject constructor(
             _isBoosting.value = true
             viewModelScope.launch {
                 val result = boostAndLaunchUseCase(game)
-                result.onSuccess { launchResult ->
+                result.fold(onSuccess = { launchResult ->
                     _lastRamFreed.value = launchResult.ramFreed
                     _gameModeActive.value = launchResult.gameModeActivated
                     // Launch the actual game here (handled in UI layer)
-                }.onFailure { error ->
+                }, onFailure = { error ->
                     // Handle error
                 }.also {
                     _isBoosting.value = false
@@ -110,7 +110,7 @@ class DashboardViewModel @Inject constructor(
         _isBoosting.value = true
         viewModelScope.launch {
             val result = optimizeRamUseCase()
-            result.onSuccess { freed ->
+            result.fold(onSuccess = { freed ->
                 _lastRamFreed.value = freed
             }
             try { Thread.sleep(1500) } catch (e: InterruptedException) {}
@@ -122,10 +122,12 @@ class DashboardViewModel @Inject constructor(
         _selectedGame.value?.let { game ->
             viewModelScope.launch {
                 val result = toggleGameModeUseCase(game.packageName, enable)
-                result.onSuccess { success ->
+                result.fold(
+ onSuccess = { success ->
                     _gameModeActive.value = success && enable
-                }
-            }
+                 },
+ onFailure = { /* Handle error */ }
+ )
         }
     }
 

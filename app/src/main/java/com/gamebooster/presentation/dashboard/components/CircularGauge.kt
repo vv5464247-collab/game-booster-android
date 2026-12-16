@@ -1,5 +1,7 @@
 package com.gamebooster.presentation.dashboard.components
 
+import androidx.compose.ui.graphics.drawscope.Stroke
+
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.collectAsState
 

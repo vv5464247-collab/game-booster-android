@@ -1,5 +1,16 @@
 package com.gamebooster.presentation.dashboard
 
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.ui.draw.clip
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.gamebooster.presentation.dashboard.components.BoostButton
+import com.gamebooster.presentation.dashboard.components.CpuGauge
+import com.gamebooster.presentation.dashboard.components.PingGauge
+import com.gamebooster.presentation.dashboard.components.RamGauge
+import com.gamebooster.presentation.dashboard.components.StatsGrid
+import com.gamebooster.presentation.dashboard.components.TempGauge
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PictureInPictureAlt
 import androidx.compose.material.icons.filled.Settings
