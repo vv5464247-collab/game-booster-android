@@ -3,7 +3,6 @@ package com.gamebooster.presentation.dashboard.components
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.ui.graphics.painter.Painter
-import androidx.compose.ui.text.ClickableText
 import androidx.compose.ui.text.AnnotatedString
 
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,9 +16,6 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.ui.platform.LocalContext
 
-import androidx.compose.animation.animateFloatAsState
-import androidx.compose.animation.spring
-import androidx.compose.foundation.ClickableMetadata
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
