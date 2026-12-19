@@ -1,7 +1,5 @@
 package com.gamebooster.presentation.dashboard
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.runtime.*
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.gamebooster.data.model.GameInfo
@@ -46,23 +44,16 @@ class DashboardViewModel @Inject constructor(
 
     init {
         loadGames()
-        observeSystemStats()
     }
 
     private fun loadGames() {
         viewModelScope.launch {
             getGamesUseCase().collect { result ->
                 when (result) {
-                    is com.gamebooster.domain.model.Result.Success -> _games.value = result.data.ramFreed
+                    is Result.Success -> _games.value = result.data
                     else -> Unit
                 }
             }
-        }
-    }
-
-    private fun observeSystemStats() {
-        viewModelScope.launch {
-            // Observe system stats if available on OptimizeRamUseCase
         }
     }
 
@@ -81,7 +72,7 @@ class DashboardViewModel @Inject constructor(
         viewModelScope.launch {
             _isBoosting.value = true
             when (val result = boostAndLaunchUseCase(game)) {
-                is com.gamebooster.domain.model.Result.Success -> _lastRamFreed.value = result.data.ramFreed
+                is Result.Success -> _lastRamFreed.value = result.data.ramFreed
                 else -> Unit
             }
             _isBoosting.value = false
@@ -92,7 +83,7 @@ class DashboardViewModel @Inject constructor(
         viewModelScope.launch {
             _isBoosting.value = true
             when (val result = optimizeRamUseCase()) {
-                is com.gamebooster.domain.model.Result.Success -> _lastRamFreed.value = result.data.ramFreed
+                is Result.Success -> _lastRamFreed.value = result.data
                 else -> Unit
             }
             _isBoosting.value = false
