@@ -45,7 +45,17 @@ class DashboardViewModel @Inject constructor(
     val gameModeActive: StateFlow<Boolean> = _gameModeActive
 
     init {
-        loadGames()
+    private fun loadGames() {
+        viewModelScope.launch {
+            getGamesUseCase().collect { result ->
+                when (result) {
+                    is com.gamebooster.domain.model.Result.Success -> _games.value = result.data
+                    else -> Unit
+                }
+            }
+        }
+    }
+
         observeSystemStats()
     }
 
