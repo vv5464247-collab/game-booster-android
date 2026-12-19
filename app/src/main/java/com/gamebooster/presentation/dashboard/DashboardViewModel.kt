@@ -46,6 +46,7 @@ class DashboardViewModel @Inject constructor(
 
     init {
         loadGames()
+        observeSystemStats()
     }
 
     private fun loadGames() {
@@ -58,3 +59,45 @@ class DashboardViewModel @Inject constructor(
             }
         }
     }
+
+    private fun observeSystemStats() {
+        viewModelScope.launch {
+            optimizeRamUseCase.observeStats?.let { flow ->
+                flow.collect { stats -> _systemStats.value = stats }
+            }
+        }
+    }
+
+    fun selectGame(game: GameInfo) {
+        _selectedGame.value = game
+    }
+
+    fun toggleGameMode(enabled: Boolean) {
+        viewModelScope.launch {
+            toggleGameModeUseCase(enabled)
+            _gameModeActive.value = enabled
+        }
+    }
+
+    fun boostAndLaunch(game: GameInfo) {
+        viewModelScope.launch {
+            _isBoosting.value = true
+            when (val result = boostAndLaunchUseCase(game)) {
+                is com.gamebooster.domain.model.Result.Success -> _lastRamFreed.value = result.data
+                else -> Unit
+            }
+            _isBoosting.value = false
+        }
+    }
+
+    fun optimizeRam() {
+        viewModelScope.launch {
+            _isBoosting.value = true
+            when (val result = optimizeRamUseCase()) {
+                is com.gamebooster.domain.model.Result.Success -> _lastRamFreed.value = result.data
+                else -> Unit
+            }
+            _isBoosting.value = false
+        }
+    }
+}
