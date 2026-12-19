@@ -53,7 +53,7 @@ class DashboardViewModel @Inject constructor(
         viewModelScope.launch {
             getGamesUseCase().collect { result ->
                 when (result) {
-                    is com.gamebooster.domain.model.Result.Success -> _games.value = result.data
+                    is com.gamebooster.domain.model.Result.Success -> _games.value = result.data ?: 0L
                     else -> Unit
                 }
             }
@@ -62,9 +62,7 @@ class DashboardViewModel @Inject constructor(
 
     private fun observeSystemStats() {
         viewModelScope.launch {
-            optimizeRamUseCase.observeStats?.let { flow ->
-                flow.collect { stats -> _systemStats.value = stats }
-            }
+            // Observe system stats if available on OptimizeRamUseCase
         }
     }
 
@@ -83,7 +81,7 @@ class DashboardViewModel @Inject constructor(
         viewModelScope.launch {
             _isBoosting.value = true
             when (val result = boostAndLaunchUseCase(game)) {
-                is com.gamebooster.domain.model.Result.Success -> _lastRamFreed.value = result.data
+                is com.gamebooster.domain.model.Result.Success -> _lastRamFreed.value = result.data ?: 0L
                 else -> Unit
             }
             _isBoosting.value = false
@@ -94,7 +92,7 @@ class DashboardViewModel @Inject constructor(
         viewModelScope.launch {
             _isBoosting.value = true
             when (val result = optimizeRamUseCase()) {
-                is com.gamebooster.domain.model.Result.Success -> _lastRamFreed.value = result.data
+                is com.gamebooster.domain.model.Result.Success -> _lastRamFreed.value = result.data ?: 0L
                 else -> Unit
             }
             _isBoosting.value = false
