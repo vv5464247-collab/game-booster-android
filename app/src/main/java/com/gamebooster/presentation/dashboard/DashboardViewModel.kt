@@ -53,7 +53,7 @@ class DashboardViewModel @Inject constructor(
         viewModelScope.launch {
             getGamesUseCase().collect { result ->
                 when (result) {
-                    is com.gamebooster.domain.model.Result.Success -> _games.value = result.data ?: 0L
+                    is com.gamebooster.domain.model.Result.Success -> _games.value = result.data.ramFreed
                     else -> Unit
                 }
             }
@@ -70,9 +70,9 @@ class DashboardViewModel @Inject constructor(
         _selectedGame.value = game
     }
 
-    fun toggleGameMode(enabled: Boolean) {
+    fun toggleGameMode(packageName: String, enabled: Boolean) {
         viewModelScope.launch {
-            toggleGameModeUseCase(enabled)
+            toggleGameModeUseCase(packageName, enabled)
             _gameModeActive.value = enabled
         }
     }
@@ -81,7 +81,7 @@ class DashboardViewModel @Inject constructor(
         viewModelScope.launch {
             _isBoosting.value = true
             when (val result = boostAndLaunchUseCase(game)) {
-                is com.gamebooster.domain.model.Result.Success -> _lastRamFreed.value = result.data ?: 0L
+                is com.gamebooster.domain.model.Result.Success -> _lastRamFreed.value = result.data.ramFreed
                 else -> Unit
             }
             _isBoosting.value = false
@@ -92,7 +92,7 @@ class DashboardViewModel @Inject constructor(
         viewModelScope.launch {
             _isBoosting.value = true
             when (val result = optimizeRamUseCase()) {
-                is com.gamebooster.domain.model.Result.Success -> _lastRamFreed.value = result.data ?: 0L
+                is com.gamebooster.domain.model.Result.Success -> _lastRamFreed.value = result.data.ramFreed
                 else -> Unit
             }
             _isBoosting.value = false

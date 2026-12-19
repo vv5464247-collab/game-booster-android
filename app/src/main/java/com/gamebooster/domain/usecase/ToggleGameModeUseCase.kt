@@ -8,7 +8,7 @@ class ToggleGameModeUseCase @Inject constructor(
     private val systemStatsRepository: SystemStatsRepository
 ) {
 
-    suspend suspend operator fun invoke(packageName: String, enable: Boolean): Result<Boolean> {
+    suspend operator fun invoke(packageName: String, enable: Boolean): Result<Boolean> {
         return try {
             val mode = if (enable) android.content.pm.SystemStatsRepository.GAME_MODE_PERFORMANCE
             else android.content.pm.SystemStatsRepository.GAME_MODE_STANDARD
