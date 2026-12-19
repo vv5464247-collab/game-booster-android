@@ -23,7 +23,6 @@ class DashboardViewModel @Inject constructor(
     private val toggleGameModeUseCase: ToggleGameModeUseCase
 ) : ViewModel() {
 
-    // UI State
     private val _games = MutableStateFlow<List<GameInfo>>(emptyList())
     val games: StateFlow<List<GameInfo>> = _games
 

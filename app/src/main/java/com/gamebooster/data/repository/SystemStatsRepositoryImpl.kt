@@ -30,20 +30,20 @@ class SystemStatsRepositoryImpl @Inject constructor(
 ) : SystemStatsRepository {
 
     private val _stats = MutableStateFlow(SystemStats.empty())
-    override val observeStats = _stats.asStateFlow()
+    override fun observeStats() = _stats.asStateFlow()
 
     private val _pingChannel = Channel<Int>(capacity = 10)
     override fun observePing() = _pingChannel.receiveAsFlow()
 
-    private var pingJob: CoroutineScope? = null
-    private var statsJob: CoroutineScope? = null
+    private var pingJob: kotlinx.coroutines.Job? = null
+    private var statsJob: kotlinx.coroutines.Job? = null
 
     init {
         startMonitoring()
     }
 
     private fun startMonitoring() {
-        statsJob = CoroutineScope(Dispatchers.IO).launch {
+        statsJob = kotlinx.coroutines.CoroutineScope(Dispatchers.IO).launch {
             while (true) {
                 val stats = collectSystemStats()
                 _stats.value = stats
@@ -133,7 +133,7 @@ class SystemStatsRepositoryImpl @Inject constructor(
         val scale = intent?.getIntExtra("scale", 100) ?: 100
         val temp = intent?.getIntExtra("temperature", 0) ?: 0
         val percent = (level * 100) / scale
-        return intArrayOf(percent, temp / 10f) // Temperature in tenths of degree
+        return intArrayOf(percent, temp / 10) // Temperature in tenths of degree
     }
 
     private fun getCurrentPing(): Int {
@@ -179,7 +179,7 @@ class SystemStatsRepositoryImpl @Inject constructor(
     override suspend fun getFps(): Int = _stats.value.fps
 
     override suspend fun startPingMonitor(target: String) {
-        pingJob = CoroutineScope(Dispatchers.IO).launch {
+        pingJob = kotlinx.coroutines.CoroutineScope(Dispatchers.IO).launch {
             while (true) {
                 val ping = measurePing(target)
                 _pingChannel.trySend(ping)
